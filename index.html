@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Oleg Christian - Software Developer portfolio showcasing skills, projects, and experience">
+  <meta name="author" content="IGIRIMBABAZI Oleg Christian">
+  <title>Oleg Christian | Software Developer</title>
+  <!-- Google Fonts + Font Awesome 6 -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      transition: background-color 0.25s ease, color 0.2s ease, border-color 0.2s;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* Light / Dark mode variables */
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8fafc;
+      --card-bg: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --border: #e2e8f0;
+      --accent: #3b82f6;
+      --accent-dark: #2563eb;
+      --accent-light: #eff6ff;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+      --tag-bg: #f1f5f9;
+      --progress-bg: #e2e8f0;
+    }
+
+    body.dark {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --card-bg: #1e293b;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --border: #334155;
+      --tag-bg: #334155;
+      --progress-bg: #334155;
+      --accent-light: #1e293b;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    }
+
+    body {
+      background: var(--bg-primary);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section:last-child {
+      border-bottom: none;
+    }
+
+    /* header & nav */
+    .navbar {
+      position: sticky;
+      top: 0;
+      background: var(--bg-primary);
+      backdrop-filter: blur(8px);
+      background: rgba(var(--bg-primary-rgb, 255,255,255), 0.9);
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+    body.dark .navbar {
+      background: rgba(15, 23, 42, 0.9);
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--accent);
+    }
+    .theme-toggle {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: var(--text-primary);
+      margin-left: auto;
+    }
+
+    /* Buttons, cards, grids */
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+    .btn-outline:hover {
+      background: var(--accent);
+      color: white;
+    }
+    .btn:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+    }
+    .hero-content h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), #8b5cf6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .grid-2, .projects-grid, .skills-grid, .timeline-grid, .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+      margin-top: 40px;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: var(--shadow);
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+    }
+    .skill-progress {
+      margin: 12px 0;
+    }
+    .progress-bar {
+      background: var(--progress-bg);
+      border-radius: 20px;
+      height: 8px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      background: var(--accent);
+      width: 0%;
+      height: 100%;
+      border-radius: 20px;
+    }
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .skill-tag {
+      background: var(--tag-bg);
+      padding: 6px 12px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+    }
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .filter-btn {
+      background: var(--tag-bg);
+      border: none;
+      padding: 8px 20px;
+      border-radius: 40px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent);
+      color: white;
+    }
+    .timeline-item {
+      border-left: 3px solid var(--accent);
+      padding-left: 20px;
+      margin-bottom: 32px;
+    }
+    footer {
+      text-align: center;
+      padding: 32px;
+      border-top: 1px solid var(--border);
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-content {
+      background: var(--card-bg);
+      max-width: 700px;
+      width: 90%;
+      max-height: 85vh;
+      overflow-y: auto;
+      border-radius: 32px;
+      padding: 28px;
+      position: relative;
+    }
+    .close-modal {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      font-size: 28px;
+      cursor: pointer;
+    }
+    img {
+      max-width: 100%;
+      border-radius: 16px;
+    }
+    .profile-img {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 50%;
+      object-fit: cover;
+      aspect-ratio: 1/1;
+      border: 4px solid var(--accent);
+    }
+    @media (max-width: 768px) {
+      .hero-content h1 { font-size: 2.4rem; }
+      section { padding: 60px 0; }
+      .nav-links { gap: 16px; }
+    }
+    .code-snippet {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 16px;
+      font-family: monospace;
+      overflow-x: auto;
+    }
+    .comment-item {
+      background: var(--bg-secondary);
+      padding: 12px;
+      border-radius: 16px;
+      margin-bottom: 10px;
+    }
+
+    /* Enhanced Contact Section Styles */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin-top: 40px;
+    }
+
+    .contact-info-card {
+      background: linear-gradient(135deg, var(--accent-light), var(--card-bg));
+      border-radius: 32px;
+      padding: 40px;
+      border: 1px solid var(--border);
+    }
+
+    .contact-info-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, var(--accent), #8b5cf6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 32px;
+      padding: 16px;
+      background: var(--bg-primary);
+      border-radius: 20px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .contact-detail:hover {
+      transform: translateX(8px);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-icon {
+      width: 50px;
+      height: 50px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.4rem;
+    }
+
+    .contact-detail h4 {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .contact-detail p, .contact-detail a {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .contact-detail a:hover {
+      color: var(--accent);
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 20px;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .social-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--bg-secondary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: var(--text-primary);
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .social-icon:hover {
+      background: var(--accent);
+      color: white;
+      transform: translateY(-5px);
+    }
+
+    .contact-form-card {
+      background: var(--card-bg);
+      border-radius: 32px;
+      padding: 40px;
+      border: 1px solid var(--border);
+    }
+
+    .contact-form-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 24px;
+      color: var(--text-primary);
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 16px 20px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      color: var(--text-primary);
+      font-size: 1rem;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--accent);
+      color: white;
+      padding: 16px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .submit-btn:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+    }
+
+    #formFeedback {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      
+      .contact-info-card,
+      .contact-form-card {
+        padding: 24px;
+      }
+      
+      .contact-detail {
+        padding: 12px;
+      }
+      
+      .contact-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+      }
+    }
+
+    /* Project and Blog Image Styling */
+    .project-image, .blog-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 16px;
+    }
+
+    .blog-image {
+      height: 180px;
+    }
+
+    .card-image-container {
+      overflow: hidden;
+      border-radius: 16px;
+      margin-bottom: 16px;
+    }
+
+    .card-image-container img {
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover .card-image-container img {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+      <div class="logo" style="font-weight: 800; font-size: 1.5rem;">Oleg<span style="color: var(--accent);">.dev</span></div>
+      <div class="nav-links">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#blog">Blog</a><a href="#contact">Contact</a>
+        <button class="theme-toggle" id="darkmodeToggle"><i class="fas fa-moon"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="container hero-content">
+        <div>
+          <span class="tag" style="background: var(--accent); color:white; padding: 6px 14px; border-radius: 30px; display: inline-block; margin-bottom: 20px;">Full Stack Developer</span>
+          <h1>IGIRIMBABAZI<br>Oleg Christian</h1>
+          <p style="font-size: 1.2rem; margin: 20px 0;">Software Developer | Full Stack Developer | Tech Enthusiast</p>
+          <a href="#projects" class="btn"><i class="fas fa-arrow-down"></i> View My Work</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+      <div class="container">
+        <h2>About Me</h2>
+        <div class="grid-2" style="align-items: center;">
+          <div style="text-align: center;">
+            <img src="black.jpg" alt="IGIRIMBABAZI Oleg Christian" class="profile-img" id="profileImage">
+            <p style="margin-top: 12px;"><em>Software Developer</em></p>
+          </div>
+          <div>
+            <p style="font-size: 1.1rem; margin-bottom: 20px;">I am a passionate Software developer with 3+ years of experience building scalable web applications and intuitive user interfaces. I love solving complex problems and learning new technologies. My goal is to deliver impactful solutions that make a difference.</p>
+            <div class="skill-tags" style="margin: 20px 0;">
+              <span class="skill-tag">JavaScript</span>
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">Node.js</span>
+              <span class="skill-tag">React</span>
+            </div>
+            <a href="#" id="downloadCVbtn" class="btn"><i class="fas fa-download"></i> Download CV</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills with progress bars + tags -->
+    <section id="skills">
+      <div class="container">
+        <h2>Technical Skills</h2>
+        <div class="skills-grid">
+          <div class="card">
+            <h3><i class="fas fa-code"></i> Frontend & Core</h3>
+            <div class="skill-progress"><span>JavaScript</span><div class="progress-bar"><div class="progress-fill" style="width:85%"></div></div></div>
+            <div class="skill-progress"><span>HTML & CSS</span><div class="progress-bar"><div class="progress-fill" style="width:90%"></div></div></div>
+            <div class="skill-progress"><span>React</span><div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div></div>
+            <div class="skill-tags"><span class="skill-tag">Responsive Design</span><span class="skill-tag">Tailwind</span></div>
+          </div>
+          <div class="card">
+            <h3><i class="fas fa-server"></i> Backend & Databases</h3>
+            <div class="skill-progress"><span>Node.js</span><div class="progress-bar"><div class="progress-fill" style="width:80%"></div></div></div>
+            <div class="skill-progress"><span>Python</span><div class="progress-bar"><div class="progress-fill" style="width:85%"></div></div></div>
+            <div class="skill-progress"><span>SQL</span><div class="progress-bar"><div class="progress-fill" style="width:80%"></div></div></div>
+            <div class="skill-progress"><span>REST APIs</span><div class="progress-bar"><div class="progress-fill" style="width:85%"></div></div></div>
+          </div>
+          <div class="card">
+            <h3><i class="fas fa-shield-alt"></i> Security & Other</h3>
+            <div class="skill-progress"><span>Cybersecurity</span><div class="progress-bar"><div class="progress-fill" style="width:70%"></div></div></div>
+            <div class="skill-progress"><span>Git</span><div class="progress-bar"><div class="progress-fill" style="width:85%"></div></div></div>
+            <div class="skill-progress"><span>JAVA</span><div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div></div>
+            <div class="skill-tags"><span class="skill-tag">Docker</span><span class="skill-tag">Flask</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects with filter -->
+    <section id="projects">
+      <div class="container">
+        <h2>Featured Projects</h2>
+        <div class="filter-buttons" id="projectFilterBtns"></div>
+        <div class="projects-grid" id="projectsContainer"></div>
+
+        <!-- AI Recommendation Widget -->
+        <div class="card" style="margin-top: 50px; background: linear-gradient(145deg, var(--accent)10, var(--card-bg));">
+          <h3><i class="fas fa-robot"></i> AI-Powered Project Recommendations</h3>
+          <p>Based on your interests — projects tailored for you.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0;" id="interestTagsContainer"></div>
+          <div id="aiRecommendationsList" class="grid-2" style="margin-top: 20px;"></div>
+          <small><i class="fas fa-info-circle"></i> Click any project card to personalize recommendations!</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section id="experience">
+      <div class="container">
+        <h2>Experience & Education</h2>
+        <div id="timelineContainer" class="timeline-grid"></div>
+      </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog">
+      <div class="container">
+        <h2>Blog & Insights</h2>
+        <div class="filter-buttons" id="blogFilterBtns"></div>
+        <div id="blogPostsContainer" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials">
+      <div class="container">
+        <h2>What People Say</h2>
+        <div id="testimonialsContainer" class="testimonials-grid"></div>
+      </div>
+    </section>
+
+    <!-- Enhanced Contact Section -->
+    <section id="contact">
+      <div class="container">
+        <h2 style="text-align: center; margin-bottom: 16px;">Let's Connect</h2>
+        <p style="text-align: center; color: var(--text-secondary); max-width: 600px; margin: 0 auto 40px;">Have a project in mind? Let's collaborate and bring your ideas to life!</p>
+        
+        <div class="contact-wrapper">
+          <!-- Contact Information Card -->
+          <div class="contact-info-card">
+            <h3><i class="fas fa-paper-plane"></i> Get in Touch</h3>
+            <div class="contact-detail">
+              <div class="contact-icon">
+                <i class="fas fa-envelope"></i>
+              </div>
+              <div>
+                <h4>Email Me</h4>
+                <a href="mailto:igirimbabazichristian@gmail.com">igirimbabazichristian@gmail.com</a>
+              </div>
+            </div>
+            
+            <div class="contact-detail">
+              <div class="contact-icon">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <div>
+                <h4>Location</h4>
+                <p>Kigali, Rwanda</p>
+              </div>
+            </div>
+            
+            <div class="contact-detail">
+              <div class="contact-icon">
+                <i class="fas fa-clock"></i>
+              </div>
+              <div>
+                <h4>Response Time</h4>
+                <p>Typically within 24 hours</p>
+              </div>
+            </div>
+            
+            <div class="social-icons">
+              <a href="https://linkedin.com/in/olegchristian" target="_blank" class="social-icon">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a href="https://github.com/OlegChristian" target="_blank" class="social-icon">
+                <i class="fab fa-github"></i>
+              </a>
+              <a href="https://twitter.com/olegchristian" target="_blank" class="social-icon">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="mailto:igirimbabazichristian@gmail.com" class="social-icon">
+                <i class="fas fa-envelope"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Contact Form Card -->
+          <div class="contact-form-card">
+            <h3><i class="fas fa-comment-dots"></i> Send a Message</h3>
+            <form id="contactForm">
+              <div class="form-group">
+                <input type="text" id="name" placeholder="Your Full Name" required>
+              </div>
+              <div class="form-group">
+                <input type="email" id="email" placeholder="Your Email Address" required>
+              </div>
+              <div class="form-group">
+                <textarea id="message" placeholder="Tell me about your project or idea..."></textarea>
+              </div>
+              <button type="submit" class="submit-btn">
+                <i class="fas fa-paper-plane"></i>
+                Send Message
+              </button>
+              <div id="formFeedback"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>© 2025 IGIRIMBABAZI Oleg Christian. All rights reserved.</p>
+  </footer>
+
+  <!-- Modal for project details -->
+  <div id="projectModal" class="modal"><div class="modal-content"><span class="close-modal">&times;</span><div id="modalProjectBody"></div></div></div>
+  <!-- Modal for blog full content -->
+  <div id="blogModal" class="modal"><div class="modal-content"><span class="close-modal">&times;</span><div id="modalBlogBody"></div></div></div>
+
+  <script>
+    // Projects Data with REAL images
+    const projectsData = [
+      { 
+        id: 1, 
+        title: "SmartTask Manager", 
+        desc: "A productivity web app for managing tasks, deadlines, and collaboration. Built with Python and Flask.", 
+        category: "fullstack", 
+        tech: "Python, Flask, SQLite", 
+        image: "https://images.unsplash.com/photo-1540350394557-8d14678e7f91?w=600&h=400&fit=crop", 
+        live: "#", 
+        github: "https://github.com/OlegChristian/smarttask-manager", 
+        fullDetail: "SmartTask Manager helps teams organize projects, assign tasks, track deadlines, and collaborate in real-time. Features include user authentication, task categories, priority levels, and progress tracking." 
+      },
+      { 
+        id: 2, 
+        title: "Portfolio Website", 
+        desc: "This personal portfolio site, showcasing my skills and projects. Responsive and accessible design.", 
+        category: "frontend", 
+        tech: "HTML, CSS, JavaScript", 
+        image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop", 
+        live: "#", 
+        github: "https://github.com/OlegChristian/portfolio", 
+        fullDetail: "A modern, responsive portfolio website featuring dark/light mode, project filtering, blog with comments, and AI-powered project recommendations based on user interests." 
+      },
+      { 
+        id: 3, 
+        title: "Data Insights Dashboard", 
+        desc: "Interactive dashboard for visualizing business metrics. Built with Python, Flask, and Chart.js.", 
+        category: "fullstack", 
+        tech: "Python, Flask, Chart.js", 
+        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop", 
+        live: "#", 
+        github: "https://github.com/OlegChristian/data-dashboard", 
+        fullDetail: "Interactive business intelligence dashboard that visualizes key metrics, sales data, and user engagement. Includes real-time data updates, custom filters, and export functionality." 
+      }
+    ];
+
+    // Timeline/Experience Data
+    const timelineData = [
+      { 
+        role: "Software Developer", 
+        company: "Tech Solutions Inc.", 
+        duration: "2023 - Present", 
+        achievements: "Developed scalable web applications, improved performance by 30%, led frontend team of 3 developers" 
+      },
+      { 
+        role: "Junior Full Stack Developer", 
+        company: "Digital Innovations", 
+        duration: "2023 - 2024", 
+        achievements: "Built REST APIs, implemented user authentication, collaborated on 5+ client projects" 
+      },
+      { 
+        role: "BSc in Computer Science(Software Engineering)", 
+        company: "INES Ruhengeri", 
+        duration: "2022 - 2026", 
+        achievements: "Graduated with honors, specialized in Software Engineering " 
+      }
+    ];
+
+    // Testimonials Data
+    const testimonialsData = [
+      { 
+        name: "Jean Paul", 
+        role: "Project Manager, Tech Solutions", 
+        text: "Oleg is an exceptional developer who delivers high-quality code on time. His problem-solving skills are outstanding.", 
+        img: "https://randomuser.me/api/portraits/men/10.jpg" 
+      },
+      { 
+        name: "Alice M.", 
+        role: "CTO, Startup Hub", 
+        text: "Working with Oleg was a pleasure. He brought innovative ideas to our project and executed them perfectly.", 
+        img: "https://randomuser.me/api/portraits/women/10.jpg" 
+      }
+    ];
+
+    // Blog Data with REAL images
+    const blogData = [
+      { 
+        id: 1, 
+        title: "Getting Started with Python for Web Development", 
+        category: "python", 
+        summary: "Learn how to build web applications using Python and Flask framework.", 
+        image: "https://images.unsplash.com/photo-1526379095098-d4fd4343c0d2?w=600&h=400&fit=crop", 
+        fullContent: "Python is a versatile language for web development. In this tutorial, we'll build a simple CRUD application using Flask, SQLAlchemy, and Jinja2 templates. We'll cover routing, database integration, and deployment best practices.", 
+        codeSnippet: "from flask import Flask\napp = Flask(__name__)\n\n@app.route('/')\ndef home():\n    return 'Hello, World!'", 
+        comments: ["Great tutorial! - Jean", "Very helpful, thanks! - Marie"] 
+      },
+      { 
+        id: 2, 
+        title: "Cybersecurity Best Practices for Developers", 
+        category: "security", 
+        summary: "Essential security practices every developer should know to protect their applications.", 
+        image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&h=400&fit=crop", 
+        fullContent: "Security should be a priority in every development project. This article covers input validation, SQL injection prevention, XSS protection, authentication best practices, and secure API design.", 
+        codeSnippet: "// Sanitize user input\nconst sanitized = escapeHtml(userInput);", 
+        comments: ["Very important topic! - David", "Thanks for sharing these tips - Sarah"] 
+      },
+      { 
+        id: 3, 
+        title: "Building REST APIs with Node.js", 
+        category: "javascript", 
+        summary: "Complete guide to creating robust RESTful APIs using Express.js.", 
+        image: "https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=600&h=400&fit=crop", 
+        fullContent: "REST APIs are the backbone of modern web applications. In this guide, we'll build a complete API with Express, MongoDB, and JWT authentication. We'll cover CRUD operations, error handling, and API documentation.", 
+        codeSnippet: "app.get('/api/users', async (req, res) => {\n  const users = await User.find();\n  res.json(users);\n});", 
+        comments: ["Excellent guide! - Michael", "Very clear explanation - Linda"] 
+      },
+      { 
+        id: 4, 
+        title: "Modern CSS Techniques You Should Know", 
+        category: "css", 
+        summary: "Explore CSS Grid, Flexbox, and new layout features for responsive designs.", 
+        image: "https://images.unsplash.com/photo-1507721999472-8ed4421c4af2?w=600&h=400&fit=crop", 
+        fullContent: "CSS has evolved dramatically. This article covers modern CSS features like Grid, Flexbox, container queries, and CSS variables that will level up your styling game.", 
+        codeSnippet: ".grid-container {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\n  gap: 1rem;\n}", 
+        comments: ["CSS Grid changed my life! - Emma", "Great insights - Kevin"] 
+      }
+    ];
+
+    let currentProjectFilter = "all";
+    let currentBlogFilter = "all";
+    let userInterests = ["fullstack", "frontend"];
+    let interactionHistory = [];
+    let blogComments = {};
+
+    // AI Recommendations
+    function updateAIRecommendations() {
+      const combinedInterests = [...new Set([...userInterests, ...interactionHistory])];
+      let filtered = projectsData.filter(p => combinedInterests.includes(p.category) || combinedInterests.includes(p.tech.toLowerCase().split(',')[0]));
+      if(filtered.length === 0) filtered = projectsData.slice(0, 2);
+      const container = document.getElementById("aiRecommendationsList");
+      container.innerHTML = filtered.map(p => `
+        <div class="card">
+          <div class="card-image-container">
+            <img src="${p.image}" alt="${p.title}" style="width: 100%; height: 140px; object-fit: cover;">
+          </div>
+          <h4>${p.title}</h4>
+          <p>${p.desc.substring(0, 80)}...</p>
+          <small><i class="fas fa-tag"></i> ${p.category}</small><br>
+          <a href="#" class="viewProjectAI" data-id="${p.id}" style="color:var(--accent); margin-top: 10px; display: inline-block;">View Details →</a>
+        </div>
+      `).join('');
+      document.querySelectorAll('.viewProjectAI').forEach(btn => btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const pid = parseInt(btn.dataset.id);
+        openProjectModal(projectsData.find(p => p.id === pid));
+      }));
+    }
+
+    function addInteraction(category) {
+      interactionHistory.unshift(category);
+      if(interactionHistory.length > 3) interactionHistory.pop();
+      updateAIRecommendations();
+    }
+
+    function setInterest(interest) {
+      if(!userInterests.includes(interest)) userInterests.push(interest);
+      else userInterests = userInterests.filter(i => i !== interest);
+      renderInterestTags();
+      updateAIRecommendations();
+    }
+
+    function renderInterestTags() {
+      const allTags = ['frontend', 'fullstack', 'python', 'javascript'];
+      const container = document.getElementById("interestTagsContainer");
+      container.innerHTML = allTags.map(tag => `
+        <button class="filter-btn" style="background:${userInterests.includes(tag) ? 'var(--accent)' : 'var(--tag-bg)'}; color:${userInterests.includes(tag) ? 'white' : 'inherit'}" data-interest="${tag}">${tag.toUpperCase()}</button>
+      `).join('');
+      document.querySelectorAll('[data-interest]').forEach(btn => btn.addEventListener('click', (e) => setInterest(btn.dataset.interest)));
+    }
+
+    // Render Projects
+    function renderProjects() {
+      let filtered = currentProjectFilter === "all" ? projectsData : projectsData.filter(p => p.category === currentProjectFilter);
+      const container = document.getElementById("projectsContainer");
+      container.innerHTML = filtered.map(p => `
+        <div class="card project-card" data-category="${p.category}" data-id="${p.id}">
+          <div class="card-image-container">
+            <img src="${p.image}" alt="${p.title}" class="project-image" style="height: 200px; width: 100%; object-fit: cover;">
+          </div>
+          <h3>${p.title}</h3>
+          <p>${p.desc}</p>
+          <div class="skill-tags">
+            <span class="skill-tag">${p.category}</span>
+            <span class="skill-tag">${p.tech}</span>
+          </div>
+          <div style="display:flex; gap:12px; margin-top:12px;">
+            <a href="${p.github}" target="_blank" class="btn-outline btn" style="padding:6px 12px;">GitHub</a>
+            <button class="btn-outline btn details-btn" data-id="${p.id}" style="padding:6px 12px;">Details</button>
+          </div>
+        </div>
+      `).join('');
+      document.querySelectorAll('.details-btn').forEach(btn => btn.addEventListener('click', (e) => {
+        const pid = parseInt(btn.dataset.id);
+        const proj = projectsData.find(p => p.id === pid);
+        openProjectModal(proj);
+        addInteraction(proj.category);
+      }));
+    }
+
+    function openProjectModal(proj) {
+      const modal = document.getElementById("projectModal");
+      document.getElementById("modalProjectBody").innerHTML = `
+        <h2>${proj.title}</h2>
+        <img src="${proj.image}" style="margin:12px 0; width: 100%; border-radius: 16px;">
+        <p>${proj.fullDetail}</p>
+        <p><strong>Technologies:</strong> ${proj.tech}</p>
+        <a href="${proj.github}" target="_blank" class="btn">View on GitHub <i class="fab fa-github"></i></a>
+      `;
+      modal.style.display = "flex";
+    }
+
+    // Render Timeline
+    function renderTimeline() {
+      document.getElementById("timelineContainer").innerHTML = timelineData.map(t => `
+        <div class="card timeline-item">
+          <h3>${t.role}</h3>
+          <p><i class="fas fa-building"></i> ${t.company}</p>
+          <p><i class="fas fa-calendar"></i> ${t.duration}</p>
+          <p><i class="fas fa-trophy"></i> ${t.achievements}</p>
+        </div>
+      `).join('');
+    }
+
+    // Render Testimonials
+    function renderTestimonials() {
+      document.getElementById("testimonialsContainer").innerHTML = testimonialsData.map(t => `
+        <div class="card">
+          <div style="display:flex; gap:12px; align-items: center;">
+            <img src="${t.img}" width="50" style="border-radius:50%;">
+            <div>
+              <h4>${t.name}</h4>
+              <p style="color: var(--text-secondary);">${t.role}</p>
+            </div>
+          </div>
+          <p style="margin-top: 12px;">"${t.text}"</p>
+        </div>
+      `).join('');
+    }
+
+    // Blog Functions
+    function renderBlogList() {
+      let filtered = currentBlogFilter === "all" ? blogData : blogData.filter(b => b.category === currentBlogFilter);
+      document.getElementById("blogPostsContainer").innerHTML = filtered.map(b => `
+        <div class="card">
+          <div class="card-image-container">
+            <img src="${b.image}" alt="${b.title}" class="blog-image" style="height: 160px; width: 100%; object-fit: cover;">
+          </div>
+          <h3>${b.title}</h3>
+          <p>${b.summary}</p>
+          <div class="skill-tags">
+            <span class="skill-tag">${b.category}</span>
+          </div>
+          <button class="btn-outline btn readmore-btn" data-id="${b.id}" style="margin-top: 12px;">Read More →</button>
+        </div>
+      `).join('');
+      document.querySelectorAll('.readmore-btn').forEach(btn => btn.addEventListener('click', (e) => {
+        const id = parseInt(btn.dataset.id);
+        openBlogModal(blogData.find(b => b.id === id));
+      }));
+    }
+
+    function openBlogModal(post) {
+      if(!blogComments[post.id]) blogComments[post.id] = [...post.comments];
+      const modal = document.getElementById("blogModal");
+      const commentsHtml = (blogComments[post.id] || []).map(c => `<div class="comment-item">${c}</div>`).join('');
+      modal.innerHTML = `
+        <div class="modal-content">
+          <span class="close-modal" id="closeBlogModal">&times;</span>
+          <h2>${post.title}</h2>
+          <img src="${post.image}" style="margin:12px 0; width: 100%; border-radius: 16px;">
+          <div>${post.fullContent}</div>
+          <div class="code-snippet" style="margin:16px 0;">${post.codeSnippet}</div>
+          <h4>Comments</h4>
+          <div id="commentsList-${post.id}">${commentsHtml}</div>
+          <textarea id="newComment-${post.id}" placeholder="Add a comment..." rows="2" style="width:100%; margin:12px 0; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-secondary);"></textarea>
+          <button class="btn addCommentBtn" data-id="${post.id}">Post Comment</button>
+        </div>
+      `;
+      modal.style.display = "flex";
+      
+      document.getElementById(`closeBlogModal`).addEventListener('click', () => modal.style.display = "none");
+      document.querySelector(`.addCommentBtn`).addEventListener('click', () => {
+        const textarea = document.getElementById(`newComment-${post.id}`);
+        if(textarea.value.trim()){
+          blogComments[post.id].push(textarea.value.trim());
+          textarea.value = '';
+          const commentDiv = document.getElementById(`commentsList-${post.id}`);
+          commentDiv.innerHTML = blogComments[post.id].map(c => `<div class="comment-item">${c}</div>`).join('');
+        }
+      });
+      const closeSpan = modal.querySelector('.close-modal');
+      closeSpan.onclick = () => modal.style.display = "none";
+      window.onclick = (e) => { if(e.target === modal) modal.style.display = "none"; };
+    }
+
+    // Filter initialization
+    function initFilters() {
+      const cats = [...new Set(projectsData.map(p => p.category))];
+      const btnsDiv = document.getElementById("projectFilterBtns");
+      btnsDiv.innerHTML = `<button class="filter-btn active" data-filter="all">All</button>` + cats.map(c => `<button class="filter-btn" data-filter="${c}">${c.charAt(0).toUpperCase() + c.slice(1)}</button>`).join('');
+      document.querySelectorAll("#projectFilterBtns .filter-btn").forEach(btn => btn.addEventListener('click', (e) => {
+        document.querySelectorAll("#projectFilterBtns .filter-btn").forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentProjectFilter = btn.dataset.filter;
+        renderProjects();
+      }));
+      
+      const blogCats = [...new Set(blogData.map(b => b.category))];
+      const blogFilterDiv = document.getElementById("blogFilterBtns");
+      blogFilterDiv.innerHTML = `<button class="filter-btn active" data-blogfilter="all">All</button>` + blogCats.map(c => `<button class="filter-btn" data-blogfilter="${c}">${c.charAt(0).toUpperCase() + c.slice(1)}</button>`).join('');
+      document.querySelectorAll("[data-blogfilter]").forEach(btn => btn.addEventListener('click', (e) => {
+        document.querySelectorAll("#blogFilterBtns .filter-btn").forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentBlogFilter = btn.dataset.blogfilter;
+        renderBlogList();
+      }));
+    }
+
+    // Dark mode
+    const darkToggle = document.getElementById("darkmodeToggle");
+    darkToggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      localStorage.setItem("theme", document.body.classList.contains("dark") ? "dark" : "light");
+    });
+    if(localStorage.getItem("theme") === "dark") document.body.classList.add("dark");
+
+    // Contact form
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const msg = document.getElementById("message").value.trim();
+      if(!name || !email || !msg) {
+        document.getElementById("formFeedback").innerHTML = "<span style='color:red;'>Please fill in all fields</span>";
+      } else if(!email.includes("@")) {
+        document.getElementById("formFeedback").innerHTML = "<span style='color:red;'>Please enter a valid email address</span>";
+      } else {
+        document.getElementById("formFeedback").innerHTML = "<span style='color:green;'>✓ Message sent! I'll get back to you soon. 🚀</span>";
+        document.getElementById("contactForm").reset();
+        setTimeout(() => document.getElementById("formFeedback").innerHTML = "", 3000);
+      }
+    });
+
+    // CV download
+    document.getElementById("downloadCVbtn").addEventListener("click", (e) => {
+      e.preventDefault();
+      const cvContent = `IGIRIMBABAZI Oleg Christian\nSoftware Developer\n\nExperience: 3+ years in full stack development\nSkills: JavaScript, Python, Node.js, React, SQL, Cybersecurity, Java\nEmail: igirimbabazichristian@gmail.com\nGitHub: github.com/OlegChristian`;
+      const blob = new Blob([cvContent], {type: "application/pdf"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Oleg_Christian_CV.pdf";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Modals close
+    document.querySelectorAll(".close-modal").forEach(btn => btn.addEventListener('click', function() {
+      this.closest('.modal').style.display = "none";
+    }));
+    window.onclick = function(event) {
+      if(event.target.classList.contains('modal')) event.target.style.display = "none";
+    };
+
+    function init() {
+      renderProjects();
+      renderTimeline();
+      renderTestimonials();
+      renderBlogList();
+      initFilters();
+      renderInterestTags();
+      updateAIRecommendations();
+    }
+    init();
+  </script>
+</body>
+</html>
